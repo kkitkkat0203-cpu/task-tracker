@@ -7,12 +7,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-100 min-h-screen p-8">
-  <div class="max-w-2xl mx-auto">
+  <main class="max-w-2xl mx-auto">
     <h1 class="text-3xl font-bold text-gray-800 mb-6">Task Tracker</h1>
 
     <!-- Add task form -->
     <form action="/add" method="POST" class="flex gap-2 mb-8">
+      <label for="title" class="sr-only">Task title</label>
       <input
+        id="title"
         type="text"
         name="title"
         placeholder="New task..."
@@ -38,13 +40,13 @@
         <div class="flex gap-2">
           {% if status != 'done' %}
           <form action="/complete/{{ task_id }}" method="POST">
-            <button type="submit" class="bg-green-500 hover:bg-green-600 text-white text-sm px-3 py-1 rounded">
+            <button type="submit" aria-label="Mark task done" class="bg-green-500 hover:bg-green-600 text-white text-sm px-3 py-1 rounded">
               Done
             </button>
           </form>
           {% endif %}
           <form action="/delete/{{ task_id }}" method="POST">
-            <button type="submit" class="bg-red-500 hover:bg-red-600 text-white text-sm px-3 py-1 rounded">
+            <button type="submit" aria-label="Delete task" class="bg-red-500 hover:bg-red-600 text-white text-sm px-3 py-1 rounded">
               Delete
             </button>
           </form>
@@ -55,6 +57,6 @@
     {% else %}
     <p class="text-gray-500">No tasks yet. Add one above.</p>
     {% endif %}
-  </div>
+  </main>
 </body>
 </html>
