@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-8">
+  <div class="max-w-2xl mx-auto">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Task Tracker</h1>
+
+    <!-- Add task form -->
+    <form action="/add" method="POST" class="flex gap-2 mb-8">
+      <input
+        type="text"
+        name="title"
+        placeholder="New task..."
+        required
+        class="flex-1 border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+      <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+        Add
+      </button>
+    </form>
+
+    <!-- Task list -->
+    {% if tasks %}
+    <ul class="space-y-2">
+      {% for task_id, title, status, created_at in tasks %}
+      <li class="bg-white rounded shadow px-4 py-3 flex items-center justify-between">
+        <div>
+          <span class="{% if status == 'done' %}line-through text-gray-400{% else %}text-gray-800{% endif %}">
+            {{ title }}
+          </span>
+          <span class="ml-2 text-xs text-gray-400">{{ created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+        </div>
+        <div class="flex gap-2">
+          {% if status != 'done' %}
+          <form action="/complete/{{ task_id }}" method="POST">
+            <button type="submit" class="bg-green-500 hover:bg-green-600 text-white text-sm px-3 py-1 rounded">
+              Done
+            </button>
+          </form>
+          {% endif %}
+          <form action="/delete/{{ task_id }}" method="POST">
+            <button type="submit" class="bg-red-500 hover:bg-red-600 text-white text-sm px-3 py-1 rounded">
+              Delete
+            </button>
+          </form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-gray-500">No tasks yet. Add one above.</p>
+    {% endif %}
+  </div>
+</body>
+</html>
