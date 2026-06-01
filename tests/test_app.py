@@ -23,3 +23,24 @@ def test_index_shows_task_title(client):
     with patch("app.db.list_tasks", return_value=mock_tasks):
         response = client.get("/")
     assert b"Buy milk" in response.data
+
+
+def test_add_task_redirects(client):
+    with patch("app.db.add_task", return_value=5):
+        response = client.post("/add", data={"title": "New task"})
+    assert response.status_code == 302
+    assert response.headers["Location"] == "/"
+
+
+def test_complete_task_redirects(client):
+    with patch("app.db.complete_task", return_value=1):
+        response = client.post("/complete/1")
+    assert response.status_code == 302
+    assert response.headers["Location"] == "/"
+
+
+def test_delete_task_redirects(client):
+    with patch("app.db.delete_task", return_value=1):
+        response = client.post("/delete/1")
+    assert response.status_code == 302
+    assert response.headers["Location"] == "/"
